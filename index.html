@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SudyBuddy | Jouw studieplek</title>
+  <title>StudyBuddy | Jouw studieplek</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <aside class="sidebar">
-    <a class="brand" href="#dashboard"><span class="brand-icon">S.</span><span>SudyBuddy<small>Jouw digitale studieplek</small></span></a>
+    <a class="brand" href="#dashboard"><span class="brand-icon">S.</span><span>StudyBuddy<small>Jouw digitale studieplek</small></span></a>
     <nav aria-label="Hoofdnavigatie">
       <button class="nav active" data-page="dashboard">⌂ &nbsp; Dashboard</button>
       <button class="nav" data-page="planner">▤ &nbsp; Studieplanner</button>
@@ -19,10 +20,11 @@
     </nav>
     <div class="sidebar-bottom"><p>Kleine stappen, grote resultaten.</p><button id="theme-button" class="secondary">☾ Donkere modus</button></div>
   </aside>
+
   <main>
     <header class="topbar"><span class="eyebrow">JOUW STUDIEPLEK</span><span id="today"></span></header>
     <section id="dashboard" class="page">
-      <div class="hero"><div><p class="eyebrow">STUDY SMARTER</p><h1>Welkom bij SudyBuddy!</h1><p>Meer overzicht, meer focus. Maak vandaag werk van jouw doelen.</p><button class="hero-button" data-go="planner">Plan je studie →</button></div><div class="hero-art" aria-hidden="true">✦<span>✓</span>✧</div></div>
+      <div class="hero"><div><p class="eyebrow">STUDY SMARTER</p><h1>Welkom bij StudyBuddy!</h1><p>Meer overzicht, meer focus. Maak vandaag werk van jouw doelen.</p><button class="hero-button" data-go="planner">Plan je studie →</button></div><div class="hero-art" aria-hidden="true">✦<span>✓</span>✧</div></div>
       <h2>Jouw voortgang</h2>
       <div class="stats">
         <article class="card stat"><span class="stat-icon">▤</span><strong id="stat-open">0</strong><span>Openstaande taken</span></article>
@@ -76,8 +78,9 @@
         <div class="controls"><button type="submit">Opslaan</button><button id="cancel-note" type="button" class="secondary" hidden>Annuleren</button></div>
       </form></article><article class="card"><h2>Mijn samenvattingen</h2><input id="note-search" type="search" placeholder="Zoek op titel, vak of tekst" aria-label="Samenvattingen zoeken"><div id="note-list"></div></article></div>
     </section>
-    <footer>Gemaakt voor leerlingen, door een leerling · SudyBuddy</footer>
+    <footer>Gemaakt voor leerlingen, door een leerling · StudyBuddy</footer>
     <p id="status" role="status" class="status" hidden></p>
   </main>
+
 </body>
 </html>
