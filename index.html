@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SudyBuddy | Jouw studieplek</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-icon">S.</span><span>SudyBuddy<small>Jouw digitale studieplek</small></span></a>
+    <nav aria-label="Hoofdnavigatie">
+      <button class="nav active" data-page="dashboard">⌂ &nbsp; Dashboard</button>
+      <button class="nav" data-page="planner">▤ &nbsp; Studieplanner</button>
+      <button class="nav" data-page="flashcards">▱ &nbsp; Flashcards</button>
+      <button class="nav" data-page="timer">◷ &nbsp; Pomodoro</button>
+      <button class="nav" data-page="notes">✎ &nbsp; Samenvattingen</button>
+    </nav>
+    <div class="sidebar-bottom"><p>Kleine stappen, grote resultaten.</p><button id="theme-button" class="secondary">☾ Donkere modus</button></div>
+  </aside>
+  <main>
+    <header class="topbar"><span class="eyebrow">JOUW STUDIEPLEK</span><span id="today"></span></header>
+    <section id="dashboard" class="page">
+      <div class="hero"><div><p class="eyebrow">STUDY SMARTER</p><h1>Welkom bij SudyBuddy!</h1><p>Meer overzicht, meer focus. Maak vandaag werk van jouw doelen.</p><button class="hero-button" data-go="planner">Plan je studie →</button></div><div class="hero-art" aria-hidden="true">✦<span>✓</span>✧</div></div>
+      <h2>Jouw voortgang</h2>
+      <div class="stats">
+        <article class="card stat"><span class="stat-icon">▤</span><strong id="stat-open">0</strong><span>Openstaande taken</span></article>
+        <article class="card stat"><span class="stat-icon green">✓</span><strong id="stat-done">0</strong><span>Afgeronde taken</span></article>
+        <article class="card stat"><span class="stat-icon pink">▱</span><strong id="stat-cards">0</strong><span>Flashcards</span></article>
+        <article class="card stat"><span class="stat-icon orange">◷</span><strong id="stat-minutes">0</strong><span>Focusminuten</span></article>
+      </div>
+      <div class="two-col dashboard-bottom">
+        <article class="card"><div class="section-heading"><h2>Komende taken</h2><button class="link-button" data-go="planner">Alles bekijken →</button></div><div id="upcoming"></div></article>
+        <article class="card"><h2>Studievoortgang</h2><p id="progress-label" class="muted"></p><progress id="progress" max="100" value="0"></progress><p class="muted">Elke afgeronde taak brengt je dichter bij je doel.</p><button data-go="timer">Start een focussessie</button></article>
+      </div>
+    </section>
+    <section id="planner" class="page" hidden>
+      <h1>Studieplanner</h1><p class="muted">Plan je huiswerk, toetsen en deadlines.</p>
+      <article class="card"><h2>Nieuwe taak</h2><form id="task-form" class="form-grid">
+        <label>Taak<input name="title" placeholder="Bijv. hoofdstuk 3 leren" required maxlength="120"></label>
+        <label>Vak<input name="subject" placeholder="Bijv. Biologie" required maxlength="50"></label>
+        <label>Deadline<input name="date" type="date" required></label>
+        <label>Prioriteit<select name="priority"><option>Normaal</option><option>Hoog</option><option>Laag</option></select></label>
+        <button type="submit">+ Taak toevoegen</button>
+      </form></article>
+      <article class="card"><div class="section-heading"><h2>Mijn taken</h2><select id="task-filter" aria-label="Taken filteren"><option value="all">Alle taken</option><option value="open">Openstaand</option><option value="done">Afgerond</option></select></div><div id="task-list"></div></article>
+    </section>
+    <section id="flashcards" class="page" hidden>
+      <h1>Flashcards</h1><p class="muted">Oefen actief met je eigen vragen en antwoorden.</p>
+      <div class="two-col"><article class="card"><h2>Nieuwe flashcard</h2><form id="flash-form">
+        <label>Vak<input name="subject" required maxlength="50" placeholder="Bijv. Geschiedenis"></label>
+        <label>Vraag<textarea name="question" required maxlength="500" rows="3" placeholder="Wanneer begon ...?"></textarea></label>
+        <label>Antwoord<textarea name="answer" required maxlength="1000" rows="3" placeholder="Schrijf hier het antwoord"></textarea></label>
+        <button type="submit">+ Flashcard maken</button>
+      </form></article><article class="card"><div class="section-heading"><h2>Oefenen</h2><select id="flash-filter" aria-label="Vak kiezen"><option value="">Alle vakken</option></select></div>
+        <button id="flip-card" class="flash-card" disabled><span id="flash-side">VRAAG</span><strong id="flash-text">Maak eerst een flashcard.</strong><small id="flash-hint">Klik om om te draaien</small></button>
+        <div class="controls"><button id="prev-card" class="secondary">← Vorige</button><span id="flash-count">0 / 0</span><button id="next-card" class="secondary">Volgende →</button></div>
+        <div class="controls"><button id="missed-card" class="secondary">Nog oefenen</button><button id="known-card">Ik weet het ✓</button></div><p id="flash-result" class="muted" aria-live="polite"></p>
+      </article></div>
+      <article class="card"><h2>Mijn flashcards</h2><div id="flash-list"></div></article>
+    </section>
+    <section id="timer" class="page" hidden>
+      <h1>Pomodoro-timer</h1><p class="muted">Leer met focus en neem regelmatig pauze.</p>
+      <article class="card timer-card"><div class="timer-modes"><button class="secondary mode active" data-mode="focus">Focus · 25 min</button><button class="secondary mode" data-mode="short">Korte pauze · 5 min</button><button class="secondary mode" data-mode="long">Lange pauze · 15 min</button></div>
+        <div class="timer-ring" id="timer-ring"><div><p id="timer-label">FOCUSTIJD</p><strong id="clock">25:00</strong></div></div>
+        <div class="controls centered"><button id="start-timer">Start</button><button id="pause-timer" class="secondary">Pauzeer</button><button id="reset-timer" class="secondary">Reset</button></div><p id="timer-message" class="muted" aria-live="polite">Klaar voor een productieve sessie?</p>
+      </article><article class="card"><h2>Hoe werkt Pomodoro?</h2><p>Studeer 25 minuten zonder afleiding. Neem daarna 5 minuten pauze. Na vier focussessies kun je een langere pauze van 15 minuten nemen.</p><p id="session-count" class="muted"></p></article>
+    </section>
+    <section id="notes" class="page" hidden>
+      <h1>Samenvattingen</h1><p class="muted">Bewaar al je aantekeningen op één plek.</p>
+      <div class="two-col"><article class="card"><h2 id="note-form-heading">Nieuwe samenvatting</h2><form id="note-form">
+        <label>Titel<input name="title" required maxlength="120" placeholder="Bijv. DNA en erfelijkheid"></label>
+        <label>Vak<input name="subject" required maxlength="50" placeholder="Bijv. Biologie"></label>
+        <label>Samenvatting<textarea name="content" rows="10" required placeholder="Schrijf hier je samenvatting..."></textarea></label>
+        <div class="controls"><button type="submit">Opslaan</button><button id="cancel-note" type="button" class="secondary" hidden>Annuleren</button></div>
+      </form></article><article class="card"><h2>Mijn samenvattingen</h2><input id="note-search" type="search" placeholder="Zoek op titel, vak of tekst" aria-label="Samenvattingen zoeken"><div id="note-list"></div></article></div>
+    </section>
+    <footer>Gemaakt voor leerlingen, door een leerling · SudyBuddy</footer>
+    <p id="status" role="status" class="status" hidden></p>
+  </main>
+</body>
+</html>
