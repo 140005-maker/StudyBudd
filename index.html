@@ -17,6 +17,8 @@
       <button class="nav" data-page="flashcards">▱ &nbsp; Flashcards</button>
       <button class="nav" data-page="timer">◷ &nbsp; Pomodoro</button>
       <button class="nav" data-page="notes">✎ &nbsp; Samenvattingen</button>
+      <button class="nav" data-page="grades">▥ &nbsp; Cijfers</button>
+      <button class="nav" data-page="settings">⚙ &nbsp; Instellingen</button>
     </nav>
     <div class="sidebar-bottom"><p>Kleine stappen, grote resultaten.</p><button id="theme-button" class="secondary">☾ Donkere modus</button></div>
   </aside>
@@ -32,11 +34,13 @@
         <article class="card stat"><span class="stat-icon pink">▱</span><strong id="stat-cards">0</strong><span>Flashcards</span></article>
         <article class="card stat"><span class="stat-icon orange">◷</span><strong id="stat-minutes">0</strong><span>Focusminuten</span></article>
       </div>
+
       <div class="two-col dashboard-bottom">
         <article class="card"><div class="section-heading"><h2>Komende taken</h2><button class="link-button" data-go="planner">Alles bekijken →</button></div><div id="upcoming"></div></article>
         <article class="card"><h2>Studievoortgang</h2><p id="progress-label" class="muted"></p><progress id="progress" max="100" value="0"></progress><p class="muted">Elke afgeronde taak brengt je dichter bij je doel.</p><button data-go="timer">Start een focussessie</button></article>
       </div>
     </section>
+
     <section id="planner" class="page" hidden>
       <h1>Studieplanner</h1><p class="muted">Plan je huiswerk, toetsen en deadlines.</p>
       <article class="card"><h2>Nieuwe taak</h2><form id="task-form" class="form-grid">
@@ -48,6 +52,7 @@
       </form></article>
       <article class="card"><div class="section-heading"><h2>Mijn taken</h2><select id="task-filter" aria-label="Taken filteren"><option value="all">Alle taken</option><option value="open">Openstaand</option><option value="done">Afgerond</option></select></div><div id="task-list"></div></article>
     </section>
+
     <section id="flashcards" class="page" hidden>
       <h1>Flashcards</h1><p class="muted">Oefen actief met je eigen vragen en antwoorden.</p>
       <div class="two-col"><article class="card"><h2>Nieuwe flashcard</h2><form id="flash-form">
@@ -62,6 +67,7 @@
       </article></div>
       <article class="card"><h2>Mijn flashcards</h2><div id="flash-list"></div></article>
     </section>
+
     <section id="timer" class="page" hidden>
       <h1>Pomodoro-timer</h1><p class="muted">Leer met focus en neem regelmatig pauze.</p>
       <article class="card timer-card"><div class="timer-modes"><button class="secondary mode active" data-mode="focus">Focus · 25 min</button><button class="secondary mode" data-mode="short">Korte pauze · 5 min</button><button class="secondary mode" data-mode="long">Lange pauze · 15 min</button></div>
@@ -69,6 +75,7 @@
         <div class="controls centered"><button id="start-timer">Start</button><button id="pause-timer" class="secondary">Pauzeer</button><button id="reset-timer" class="secondary">Reset</button></div><p id="timer-message" class="muted" aria-live="polite">Klaar voor een productieve sessie?</p>
       </article><article class="card"><h2>Hoe werkt Pomodoro?</h2><p>Studeer 25 minuten zonder afleiding. Neem daarna 5 minuten pauze. Na vier focussessies kun je een langere pauze van 15 minuten nemen.</p><p id="session-count" class="muted"></p></article>
     </section>
+
     <section id="notes" class="page" hidden>
       <h1>Samenvattingen</h1><p class="muted">Bewaar al je aantekeningen op één plek.</p>
       <div class="two-col"><article class="card"><h2 id="note-form-heading">Nieuwe samenvatting</h2><form id="note-form">
@@ -78,6 +85,142 @@
         <div class="controls"><button type="submit">Opslaan</button><button id="cancel-note" type="button" class="secondary" hidden>Annuleren</button></div>
       </form></article><article class="card"><h2>Mijn samenvattingen</h2><input id="note-search" type="search" placeholder="Zoek op titel, vak of tekst" aria-label="Samenvattingen zoeken"><div id="note-list"></div></article></div>
     </section>
+
+
+    <section id="grades" class="page" hidden>
+        <h1>Mijn cijfers</h1>
+        <p class="muted">
+        Houd je resultaten bij en bereken welk cijfer je nog nodig hebt.
+        </p>
+
+        <div class="two-col">
+        <article class="card">
+            <h2 id="grade-form-heading">Nieuw cijfer</h2>
+
+            <form id="grade-form" class="form-grid">
+
+                <label>Vak
+                    <input name="subject" list="grade-subjects"
+                           required maxlength="50"
+                           placeholder="Bijv. Wiskunde">
+                </label>
+
+                <datalist id="grade-subjects"></datalist>
+
+                <label>Toets
+                    <input name="title" required maxlength="120"
+                           placeholder="Bijv. Hoofdstuk 4">
+                </label>
+
+                <label>Cijfer (1–10)
+                    <input name="grade" type="number"
+                           min="1" max="10" step="0.1" required>
+                </label>
+
+                <label>Weging
+                    <input name="weight" type="number"
+                           min="0.1" max="100" step="0.1"
+                           required value="1">
+                </label>
+
+                <p class="muted grade-help">
+                    Een toets met weging 2 telt dubbel mee.
+                </p>
+
+                <div class="controls">
+                    <button type="submit" id="grade-submit">
+                        + Cijfer toevoegen
+                    </button>
+
+                    <button type="button" class="secondary"
+                            id="cancel-grade" hidden>
+                        Annuleren
+                    </button>
+                </div>
+            </form>
+        </article>
+
+        <article class="card">
+            <h2>Doelcijfercalculator</h2>
+            <p class="muted">
+                Wat moet je halen op je volgende toets?
+            </p>
+
+            <form id="goal-form">
+
+                <label>Vak
+                    <select id="goal-subject" required></select>
+                </label>
+
+                <label>Gewenst gemiddelde
+                    <input id="goal-average" type="number"
+                           min="1" max="10" step="0.1"
+                           value="7" required>
+                </label>
+
+                <label>Weging volgende toets
+                    <input id="goal-weight" type="number"
+                           min="0.1" max="100" step="0.1"
+                           value="1" required>
+                </label>
+
+                <button type="submit" id="goal-submit">
+                    Bereken benodigd cijfer
+                </button>
+
+            </form>
+
+            <div class="grade-result" id="goal-result"
+                 aria-live="polite">
+                Voeg eerst een cijfer toe.
+            </div>
+
+            <p class="muted grade-help">
+                De berekening gaat uit van één volgende toets
+                en een onafgerond gemiddelde.
+            </p>
+        </article>
+     </div>
+
+     <article class="card">
+        <h2>Gemiddelde per vak</h2>
+        <div id="grade-averages" class="grade-averages"></div>
+        </article>
+
+        <article class="card">
+
+        <div class="section-heading">
+            <h2>Alle cijfers</h2>
+
+            <select id="grade-filter" aria-label="Filter op vak">
+                <option value="">Alle vakken</option>
+            </select>
+        </div>
+
+        <div class="grade-table-wrap">
+            <table class="grade-table">
+                <thead>
+                    <tr>
+                        <th>Vak</th>
+                        <th>Toets</th>
+                        <th>Cijfer</th>
+                        <th>Weging</th>
+                        <th>Acties</th>
+                    </tr>
+                </thead>
+
+                <tbody id="grade-list"></tbody>
+            </table>
+        </div>
+
+        <p id="grade-empty" class="empty">
+            Nog geen cijfers toegevoegd.
+        </p>
+
+        </article>
+    </section>
+
+
     <footer>Gemaakt voor leerlingen, door een leerling · StudyBuddy</footer>
     <p id="status" role="status" class="status" hidden></p>
   </main>
